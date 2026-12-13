@@ -1,0 +1,62 @@
+:root {
+  --accent: hsl(193, 88%, 66%);
+  --accent-soft: hsla(193, 88%, 66%, 0.22);
+  --accent-line: hsla(193, 88%, 80%, 0.55);
+  --deep: hsl(202, 34%, 5%);
+  --deep-2: hsl(200, 42%, 10%);
+  --ink: #ffffff;
+  --ink-dim: rgba(255, 255, 255, 0.72);
+  --scrim-a: 0.44;
+
+  /* 统一的动效手感：所有控件共用同一套缓动曲线 */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #05080b;
+  color: var(--ink);
+  font-family: 'Inter', 'Segoe UI Variable Display', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei',
+    system-ui, sans-serif;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* 尊重系统的“减少动态效果”：不只是关掉入场，所有循环、位移、过渡一起收掉 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .content {
+    animation: none !important;
+  }
+}
